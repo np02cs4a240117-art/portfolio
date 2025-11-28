@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="container">
+
+<h1>Submitted Details</h1>
+
+<div class="card">
+    <p><strong>Name:</strong> <span id="outName"></span></p>
+    <p><strong>Email:</strong> <span id="outEmail"></span></p>
+    <p><strong>Message:</strong></p>
+    <p id="outMessage"></p>
+</div>
+
+
+<button id="backBtn" style="
+    background: var(--sky);
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+">
+    ⬅ 
+</button>
+
+<script>
+    document.getElementById("outName").textContent = localStorage.getItem("formName");
+    document.getElementById("outEmail").textContent = localStorage.getItem("formEmail");
+    document.getElementById("outMessage").textContent = localStorage.getItem("formMessage");
+
+    // Back button functionality
+    document.getElementById("backBtn").addEventListener("click", function() {
+        history.back();
+    });
+</script>
+
+</body>
+</html>
